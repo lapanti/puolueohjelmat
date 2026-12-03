@@ -1,0 +1,76 @@
+{
+  "about": "Policy-area taxonomy of puolueohjelmat. Areas follow the division of the Finnish Government into ministry sectors (hallinnonalat), with one extra area for local and regional government; topics within each area were chosen from the recurring main headings of the party programmes in the corpus. A topic names a subject only. It has no poles and no direction: whether a text or a vote is for or against anything is never part of the taxonomy (README, Analytical honesty). Every topic has keyword rules in config/topics.yaml.",
+  "areas": {
+    "talous": {"label": "Julkinen talous ja verot", "sector": "valtiovarainministeriö (VM)"},
+    "tyo": {"label": "Työ, elinkeinot ja energia", "sector": "työ- ja elinkeinoministeriö (TEM)"},
+    "sote": {"label": "Sosiaaliturva ja sosiaali- ja terveyspalvelut", "sector": "sosiaali- ja terveysministeriö (STM)"},
+    "sivistys": {"label": "Koulutus, tiede, kulttuuri ja vapaa-aika", "sector": "opetus- ja kulttuuriministeriö (OKM)"},
+    "ymparisto": {"label": "Ympäristö, ilmasto ja asuminen", "sector": "ympäristöministeriö (YM)"},
+    "maaseutu": {"label": "Ruoka, metsät ja eläimet", "sector": "maa- ja metsätalousministeriö (MMM)"},
+    "yhteydet": {"label": "Liikenne, viestintä ja digitalisaatio", "sector": "liikenne- ja viestintäministeriö (LVM)"},
+    "sisaasiat": {"label": "Sisäinen turvallisuus ja maahanmuutto", "sector": "sisäministeriö (SM)"},
+    "oikeus": {"label": "Oikeusvaltio, perusoikeudet ja demokratia", "sector": "oikeusministeriö (OM)"},
+    "ulkosuhteet": {"label": "Ulkopolitiikka ja Euroopan unioni", "sector": "ulkoministeriö (UM)"},
+    "puolustus": {"label": "Maanpuolustus", "sector": "puolustusministeriö (PLM)"},
+    "paikallis": {"label": "Kunnat ja alueet", "sector": "kunta- ja aluehallinto (VM:n kuntaosasto, alueiden kehittäminen)"}
+  },
+  "topics": {
+    "valtion-budjetti-ja-velka": {"area": "talous", "label": "Valtion budjetti ja velka", "covers": "talousarvio, alijäämä, velkaantuminen, sopeutus ja menojen leikkaukset"},
+    "verojarjestelma": {"area": "talous", "label": "Verojärjestelmä", "covers": "tulo-, pääomatulo-, kulutus-, yhteisö-, perintö- ja haittaverot, veropohja"},
+
+    "tyollisyys-ja-tyottomyys": {"area": "tyo", "label": "Työllisyys ja työttömyys", "covers": "työllisyysaste, työttömyys, työvoimapalvelut, aktivointi"},
+    "tyoelama-ja-sopiminen": {"area": "tyo", "label": "Työelämä ja työehdoista sopiminen", "covers": "työehtosopimukset, paikallinen sopiminen, työtaistelut, irtisanomissuoja, ammattiliitot"},
+    "yritykset-ja-investoinnit": {"area": "tyo", "label": "Yritykset, teollisuus ja investoinnit", "covers": "yrittäjyys, pk-yritykset, teollisuus, vienti, kilpailukyky, sääntely, talouskasvu"},
+    "energiantuotanto": {"area": "tyo", "label": "Energiantuotanto ja sähkö", "covers": "ydin-, tuuli- ja aurinkovoima, turve, vety, kaukolämpö, sähkön hinta"},
+    "kaivokset-ja-luonnonvarat": {"area": "tyo", "label": "Kaivokset ja mineraalit", "covers": "kaivostoiminta ja kaivoslaki"},
+    "kotoutuminen-ja-tyoperainen-muutto": {"area": "tyo", "label": "Kotoutuminen ja työperäinen maahanmuutto", "covers": "kotoutumispalvelut, työperäinen maahanmuutto, ulkomainen työvoima"},
+
+    "toimeentulo-ja-koyhyys": {"area": "sote", "label": "Toimeentulo, köyhyys ja tuloerot", "covers": "työttömyysturva, toimeentulotuki, asumistuki, lapsilisät, perustulo, yleistuki, köyhyys ja tuloerot"},
+    "elaketurva": {"area": "sote", "label": "Eläketurva", "covers": "työeläkkeet, kansan- ja takuueläke, eläkeindeksi, eläkeläisten toimeentulo"},
+    "sote-palvelujen-jarjestaminen": {"area": "sote", "label": "Sote-palvelujen järjestäminen ja tuottajat", "covers": "palveluverkko, lähipalvelut ja keskittäminen, päivystys, sote-rakenne, yksityiset tuottajat, palvelusetelit, ulkoistaminen"},
+    "sote-rahoitus-ja-maksut": {"area": "sote", "label": "Sote-rahoitus ja asiakasmaksut", "covers": "asiakas- ja käyntimaksut, maksukatto, Kela-korvaukset, hyvinvointialueiden rahoitus ja verotusoikeus"},
+    "mielenterveys-ja-paihdetyo": {"area": "sote", "label": "Mielenterveys- ja päihdetyö", "covers": "mielenterveyspalvelut, terapiat, itsemurhien ehkäisy, alkoholi- ja huumepolitiikka, tupakka, rahapelit"},
+    "ikaantyneiden-palvelut": {"area": "sote", "label": "Ikääntyneiden palvelut ja omaishoito", "covers": "kotihoito, hoivakodit, hoitajamitoitus, omaishoito"},
+    "elaman-loppuvaihe": {"area": "sote", "label": "Elämän loppuvaihe", "covers": "saattohoito, palliatiivinen hoito, eutanasia ja kuolinapu"},
+    "sukupuolten-tasa-arvo": {"area": "sote", "label": "Sukupuolten tasa-arvo ja perhevapaat", "covers": "samapalkkaisuus, palkka-avoimuus, perhevapaat, lähisuhde- ja naisiin kohdistuva väkivalta"},
+
+    "varhaiskasvatus-ja-esiopetus": {"area": "sivistys", "label": "Varhaiskasvatus ja esiopetus", "covers": "päiväkodit, esiopetus, kotihoidon tuki"},
+    "perusopetus-ja-toinen-aste": {"area": "sivistys", "label": "Perusopetus ja toinen aste", "covers": "peruskoulu, lukio, ammatillinen koulutus, oppivelvollisuus, opettajat ja oppiminen"},
+    "korkeakoulut-ja-tutkimus": {"area": "sivistys", "label": "Korkeakoulut, tiede ja tutkimus", "covers": "yliopistot, ammattikorkeakoulut, opiskelijat, tutkimus- ja tiederahoitus"},
+    "kulttuuri-ja-taide": {"area": "sivistys", "label": "Kulttuuri ja taide", "covers": "taiteilijat, kirjastot, museot, teatterit, kulttuurirahoitus"},
+    "liikunta-ja-urheilu": {"area": "sivistys", "label": "Liikunta ja urheilu", "covers": "liikunnan edistäminen, urheilu, liikuntapaikat"},
+    "nuorisopolitiikka": {"area": "sivistys", "label": "Nuoret ja nuorisotyö", "covers": "nuorisotyö, nuorten osallisuus, äänestysikä"},
+    "uskonnot-ja-katsomukset": {"area": "sivistys", "label": "Uskonnot, kirkot ja katsomukset", "covers": "kirkon asema, uskonnonvapaus, katsomusaineiden opetus"},
+
+    "ilmastopolitiikka": {"area": "ymparisto", "label": "Ilmastopolitiikka", "covers": "päästövähennykset, hiilineutraalius, hiilinielut, päästökauppa, fossiilisista luopuminen"},
+    "luonnonsuojelu-ja-monimuotoisuus": {"area": "ymparisto", "label": "Luonnonsuojelu ja luonnon monimuotoisuus", "covers": "suojelualueet, luontokato, ennallistaminen, vanhat metsät, vesistöt ja Itämeren tila"},
+    "asuntopolitiikka": {"area": "ymparisto", "label": "Asuntopolitiikka", "covers": "asuntotuotanto, vuokra-asuminen, asunnottomuus"},
+    "kaavoitus-ja-maankaytto": {"area": "ymparisto", "label": "Kaavoitus ja maankäyttö", "covers": "yleis- ja asemakaavat, maankäytön suunnittelu"},
+
+    "maatalous-ja-ruoka": {"area": "maaseutu", "label": "Maatalous, ruoantuotanto ja huoltovarmuus", "covers": "viljelijät, maataloustuet, elintarvikeketju, ruoan huoltovarmuus"},
+    "metsatalous": {"area": "maaseutu", "label": "Metsätalous", "covers": "hakkuut, metsänhoito, puun käyttö ja metsäteollisuuden raaka-aine"},
+    "elainten-hyvinvointi": {"area": "maaseutu", "label": "Eläinten hyvinvointi", "covers": "eläinsuojelu, tuotantoeläimet, turkistarhaus, kasvipohjainen ruoka"},
+
+    "liikennejarjestelma": {"area": "yhteydet", "label": "Liikennejärjestelmä", "covers": "joukko-, raide-, tie- ja lentoliikenne, pyöräily ja kävely, autoilun kustannukset, väylähankkeet"},
+    "digitalisaatio-ja-viestinta": {"area": "yhteydet", "label": "Digitalisaatio ja viestintä", "covers": "digitaaliset palvelut, tekoäly, datatalous, tietosuoja, kyberturvallisuus, tietoliikenneyhteydet, media"},
+
+    "poliisi-ja-rikollisuus": {"area": "sisaasiat", "label": "Poliisi ja rikollisuuden torjunta", "covers": "poliisin resurssit, jengirikollisuus, katuväkivalta, turvallisuuden tunne"},
+    "rajaturvallisuus": {"area": "sisaasiat", "label": "Rajaturvallisuus", "covers": "rajavalvonta, itäraja, rajan sulkeminen"},
+    "turvapaikat-ja-oleskelu": {"area": "sisaasiat", "label": "Turvapaikat, oleskeluluvat ja kansalaisuus", "covers": "turvapaikanhakijat, pakolaiskiintiö, säilöönotto, palautukset, oleskeluluvat, ulkomaalaislaki, kansalaisuuden ehdot, maahanmuuton määrä"},
+
+    "tuomioistuimet-ja-rangaistukset": {"area": "oikeus", "label": "Tuomioistuimet ja rangaistukset", "covers": "oikeuslaitos, tuomioistuimet, rangaistukset, vankilat"},
+    "perusoikeudet-ja-vapaudet": {"area": "oikeus", "label": "Perusoikeudet ja kansalaisvapaudet", "covers": "perustuslaki, sananvapaus, yksilönvapaus, itsemääräämisoikeus"},
+    "demokratia-ja-vaalit": {"area": "oikeus", "label": "Demokratia, vaalit ja avoimuus", "covers": "kansanäänestykset, kansalaisaloitteet, osallistuva budjetointi, vaalirahoitus, lobbaus ja avoimuus"},
+    "syrjinta-ja-vahemmistot": {"area": "oikeus", "label": "Yhdenvertaisuus, syrjintä ja vähemmistöjen oikeudet", "covers": "syrjintä, rasismi, sukupuoli- ja seksuaalivähemmistöt, translaki, tasa-arvoinen avioliitto"},
+    "kielelliset-oikeudet": {"area": "oikeus", "label": "Kielelliset oikeudet ja kansalliskielet", "covers": "suomi ja ruotsi, kaksikielisyys, saamen ja viittomakielet, kielivähemmistöt"},
+
+    "euroopan-unioni": {"area": "ulkosuhteet", "label": "Euroopan unioni", "covers": "EU:n toimielimet, jäsenyys, budjetti, elpymisväline, euro"},
+    "ulkopolitiikka-ja-venaja": {"area": "ulkosuhteet", "label": "Ulkopolitiikka, Venäjä ja Ukraina", "covers": "ulkopolitiikan linja, Venäjä-suhteet ja pakotteet, Ukrainan tukeminen, kehitysyhteistyö"},
+
+    "puolustuskyky-ja-liittoutuminen": {"area": "puolustus", "label": "Puolustuskyky ja Nato", "covers": "puolustusvoimat, asevelvollisuus, puolustushankinnat, Nato"},
+
+    "kuntatalous": {"area": "paikallis", "label": "Kuntatalous ja kunnallisvero", "covers": "kunnallisvero, kiinteistövero, kuntien rahoitus"},
+    "kuntarakenne": {"area": "paikallis", "label": "Kuntarakenne", "covers": "kuntaliitokset ja kuntauudistukset"},
+    "aluekehitys": {"area": "paikallis", "label": "Aluekehitys, maaseutu ja kaupungistuminen", "covers": "aluepolitiikka, harvaan asutut alueet, maaseudun elinvoima, kaupungistuminen"}
+  }
+}

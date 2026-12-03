@@ -1,0 +1,8 @@
+# Judged ledger: the only place a vote is placed for or against a programme passage.
+# Format and validation rules: puolueohjelmat/ledger.py. `puolueohjelmat assessments`
+# checks every row against the stored programme text and the vote's own text.
+#
+# No row means `compare` shows the vote as "related, direction unassessed". A row is a human
+# judgement of what the two sides of one vote meant relative to one passage, never inferred from
+# party line or from the passage alone.
+assessments: []

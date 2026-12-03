@@ -1,0 +1,9 @@
+decision_id,party,yes,no,abstain,absent
+parliament:1,VIHR,0,2,0,0
+parliament:1,KOK,3,0,0,1
+parliament:2,VIHR,1,0,0,1
+parliament:2,KOK,0,1,0,0
+parliament:3,VIHR,1,0,0,0
+municipal:esimerkkila:100-5#1,VIHR,3,0,0,
+municipal:esimerkkila:100-5#1,KOK,0,2,0,
+municipal:esimerkkila:101-2#1,VIHR,1,1,0,

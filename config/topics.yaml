@@ -1,0 +1,477 @@
+# Keyword rules that put a programme section or a recorded decision on a topic.
+#
+# The topics are this project's taxonomy, `taxonomy/topics.json` (policy areas by ministry
+# sector, topics within each). This file adds only the stems that recognise each topic in text;
+# `topics --validate` fails when a topic here is missing from topics.json, or one there has no
+# rules here.
+#
+# A stem is a case-insensitive Python regex searched anywhere in the text. Finnish compounds and
+# inflects, so most stems are word beginnings with no end boundary (`ilmasto` hits
+# "ilmastonmuutos", "ilmastotoimet"). Write `\b` in front where a short stem would otherwise hit
+# inside other words.
+#
+# Matching is RELEVANCE only: "this text is about this topic". It never says which side of the
+# topic the text, the vote or the party is on. See README "Analytical honesty".
+#
+# Thresholds (puolueohjelmat/topics.py):
+#   programme section  a stem in its heading, or at least 2 + len(text) // 4000 stem hits in its
+#                      body (a long budget chapter must mention a topic repeatedly to be tagged)
+#   decision           the adapter's own `topics` when set; else a stem in item_title, or 3 hits
+#                      in proposal_text (puolueohjelmat/decisions.py BODY_MIN)
+
+topics:
+  # --- talous (VM) ---------------------------------------------------------------------------
+  valtion-budjetti-ja-velka:
+    - julkinen talous
+    - julkisen talouden
+    - julkista taloutta
+    - talousarvi
+    - kehysriihi
+    - alijäämä
+    - velkaantu
+    - valtionvel
+    - velkajarru
+    - \bvelka
+    - sopeutu
+    - säästö
+    - menoleikkau
+    - leikkauks
+  verojarjestelma:
+    - verotu
+    - verojärjestelm
+    - veropohj
+    - verotul
+    - veronkevenn
+    - veronkoro
+    - veronalen
+    - tulovero
+    - pääomatulovero
+    - arvonlisävero
+    - \balv\b
+    - yhteisövero
+    - perintövero
+    - haittavero
+    - \bverot\b
+    - \bveroja\b
+    - \bverojen\b
+
+  # --- tyo (TEM) -----------------------------------------------------------------------------
+  tyollisyys-ja-tyottomyys:
+    - työllisyy
+    - työttömyy
+    - työvoimapalvelu
+    - te-palvelu
+    - aktiivimalli
+    - aktivointi
+  tyoelama-ja-sopiminen:
+    - työmarkkin
+    - työehtosopimu
+    - paikallinen sopimi
+    - paikallista sopimista
+    - työrauha
+    - lakko
+    - irtisano
+    - työsopimu
+    - ammattiliit
+  yritykset-ja-investoinnit:
+    - yrittäj
+    - yritysten
+    - yritystoimin
+    - pk-yrity
+    - startup
+    - teollisuu
+    - vienti
+    - kilpailukyk
+    - investoin
+    - elinkeinoelämä
+    - talouskasvu
+    - sääntelyn purk
+    - sääntelyä
+  energiantuotanto:
+    - energia
+    - ydinvoim
+    - tuulivoim
+    - aurinkovoim
+    - sähköntuotan
+    - sähkön hin
+    - kaukolämpö
+    - turpee
+    - vety
+  kaivokset-ja-luonnonvarat:
+    - kaivoslai
+    - \bkaivos
+    - mineraal
+  kotoutuminen-ja-tyoperainen-muutto:
+    - kotoutu
+    - työperäi
+    - ulkomaista työvoim
+
+  # --- sote (STM) ----------------------------------------------------------------------------
+  toimeentulo-ja-koyhyys:
+    - sosiaaliturv
+    - perusturv
+    - perustul
+    - yleistu
+    - toimeentulotu
+    - työttömyysturv
+    - ansiosidonnai
+    - asumistu
+    - lapsilis
+    - köyhyy
+    - \bköyh
+    - pienituloi
+    - tuloero
+    - eriarvoisuu
+    - varallisuuserot
+    - uudelleenjako
+  elaketurva:
+    - eläkk
+    - eläkeläi
+    - työeläk
+    - kansaneläk
+    - takuueläk
+    - eläkeindeks
+  sote-palvelujen-jarjestaminen:
+    # who organises and produces services, and where
+    - sote-uudistu
+    - soteuudistu
+    - sote-rakente
+    - palvelurakente
+    - sosiaali- ja terveydenhuollon (?:uudistu|rakent)
+    - palveluverko
+    - lähipalvelu
+    - terveysasem
+    - keskittä
+    - päivystys
+    - synnytysyksik
+    - yksityi.{0,20}palveluntuottaj
+    - yksityinen terveydenhuol
+    - yksityislääkä
+    - yksityistä
+    - ulkoista
+    - palvelusetel
+  sote-rahoitus-ja-maksut:
+    - asiakasmaksu
+    - terveyskeskusmaksu
+    - käyntimaksu
+    - maksukat
+    - omavastuu
+    - kela-korvau
+    - hyvinvointialueiden rahoitu
+    - maakuntavero
+    - hyvinvointialueiden verotusoikeu
+    - hyvinvointialueille verotusoikeu
+    - alueellinen verotusoikeu
+  mielenterveys-ja-paihdetyo:
+    - mielenterve
+    - terapiatakuu
+    - psykoterapi
+    - psykiatri
+    - itsemurh
+    - päihte
+    - alkoholi
+    - huume
+    - käyttöhuone
+    - kannabi
+    - dekriminalis
+    - tupak
+    - nikotiin
+    - rahapel
+    - uhkapel
+  ikaantyneiden-palvelut:
+    - vanhustenhoi
+    - vanhuspalvelu
+    - vanhusten
+    - ikääntyn
+    - ikäihmi
+    - hoivakod
+    - kotihoi(?!don tu)
+    - omaishoi
+    - hoitajamitoitu
+  elaman-loppuvaihe:
+    - saattohoi
+    - palliatiivi
+    - eutanasi
+    - kuolinapu
+  sukupuolten-tasa-arvo:
+    - tasa-arvo
+    - sukupuolten
+    - samapalkka
+    - palkka-avoimuu
+    - perhevapa
+    - naisiin kohdistuv
+    - lähisuhdeväkival
+
+  # --- sivistys (OKM) ------------------------------------------------------------------------
+  varhaiskasvatus-ja-esiopetus:
+    - varhaiskasvatu
+    - päiväkod
+    - esiopetu
+    - kotihoidon tu
+  perusopetus-ja-toinen-aste:
+    - koulutu
+    - \bkoulu
+    - peruskoul
+    - perusopetu
+    - opettaj
+    - oppilai
+    - oppimi
+    - sivistys
+    - lukio
+    - ammatillinen koulutus
+    - ammatillisen koulutuksen
+    - oppivelvollisuu
+    - maksuton toinen aste
+    - maksuttoman toisen asteen
+    - toisen asteen maksuttomuu
+  korkeakoulut-ja-tutkimus:
+    - korkeakoul
+    - yliopisto
+    - ammattikorkeakoul
+    - opiskelij
+    - tutkimu
+    - \btiede
+    - tieteen
+  kulttuuri-ja-taide:
+    - kulttuur
+    - taitee
+    - taiteilij
+    - kirjasto
+    - museo
+    - teatteri
+  liikunta-ja-urheilu:
+    - liikunta
+    - liikkumi
+    - urheilu
+  nuorisopolitiikka:
+    - nuorte
+    - nuoriso
+    - \bnuori
+    - lasten ja nuorten
+    - äänestysikä
+  uskonnot-ja-katsomukset:
+    - uskonno
+    - uskonto
+    - kirkon
+    - evankelis
+    - kristilli
+    - katsomusaine
+
+  # --- ymparisto (YM) ------------------------------------------------------------------------
+  ilmastopolitiikka:
+    - ilmasto(?!int)
+    - päästövähenn
+    - kasvihuonekaasu
+    - hiilidioksid
+    - hiilineutraal
+    - hiilinielu
+    - päästökaupp
+    - fossiili
+  luonnonsuojelu-ja-monimuotoisuus:
+    - luonnonsuojel
+    - luontokato
+    - luonnon monimuotoisuu
+    - monimuotoisuu
+    - luontoarvo
+    - suojelualue
+    - kansallispuist
+    - metsiensuojel
+    - vanhojen metsien
+    - ennallistam
+    - vesistö
+    - itämeren (?:suojel|tila|rehevöit)  # not bare "itämer": "Itämeren turvallisuus" is defence
+  asuntopolitiikka:
+    - asunt
+    - asumi
+    - vuokra
+    - asunnottom
+    # not bare "rakentami": "rakennetaan yhteiskuntaa" is a metaphor in every programme
+  kaavoitus-ja-maankaytto:
+    - kaavoitu
+    - maankäyt
+    - asemakaav
+    - yleiskaav
+
+  # --- maaseutu (MMM) ------------------------------------------------------------------------
+  maatalous-ja-ruoka:
+    - maatalou
+    - maataloustu
+    - viljelij
+    - maanviljel
+    - ruoantuotan
+    - elintarvike
+    - huoltovarmuu
+  metsatalous:
+    - metsätalou
+    - metsänhoi
+    - metsäteollisuu
+    - hakkuu
+    - puunkäyt
+  elainten-hyvinvointi:
+    - eläinsuojel
+    - eläinten hyvinvoin
+    - eläinten oikeuk
+    - tuotantoeläi
+    - turkistarha
+    - kasvisruo
+    - kasvipohjai
+    - \blihan\b
+    - lihankulutu
+
+  # --- yhteydet (LVM) ------------------------------------------------------------------------
+  liikennejarjestelma:
+    - liikente
+    - joukkoliikent
+    - raideliikent
+    - junaliikent
+    - \bjuna
+    - tunnin junat
+    - \bratahank
+    - kaupunkirat
+    - raitiotie
+    - lentoliikent
+    - tieverkko
+    - väylä
+    - autoilu
+    - polttoaine
+    - pyöräily
+    - kävely
+  digitalisaatio-ja-viestinta:
+    - digitali
+    - \bdigi
+    - tekoäly
+    - datatalou
+    - tietosuoja
+    - kyberturvallisuu
+    - sähköiset palvelut
+    - verkkopalvelu
+    - laajakaist
+    - tietoliikentee
+    - yleisradio
+
+  # --- sisaasiat (SM) ------------------------------------------------------------------------
+  poliisi-ja-rikollisuus:
+    # not bare "turvallisuu": it is in kyber-, ruoka-, potilas- and ulkoturvallisuus
+    - poliisi
+    - rikolli
+    - jengi
+    - katuväkival
+    - sisäi\w* turvallisuu
+    - turvallisuuden tun
+  rajaturvallisuus:
+    - rajavalvon
+    - rajavartio
+    - itärajan
+    - itäraja
+  turvapaikat-ja-oleskelu:
+    - turvapaik
+    - pakolai
+    - kiintiöpakol
+    - säilöö
+    - palautuk
+    - oleskelulup
+    - ulkomaalaislai
+    - ulkomaalai
+    - kansalaisuu
+    - maahanmuut
+
+  # --- oikeus (OM) ---------------------------------------------------------------------------
+  tuomioistuimet-ja-rangaistukset:
+    - tuomioistuin
+    - oikeuslaitos
+    - rangaistu
+    - vankila
+  perusoikeudet-ja-vapaudet:
+    - perustuslai
+    - perusoikeu
+    - sananvapau
+    - yksilönvapau
+    - kansalaisvapauk
+    - itsemääräämisoikeu
+  demokratia-ja-vaalit:
+    - demokrati
+    - kansanäänesty
+    - kansalaisaloit
+    - osallistava budjetoin
+    - osallisuu
+    - avoimuu
+    - lobbausrekister
+    - vaalirahoitu
+  syrjinta-ja-vahemmistot:
+    - yhdenvertaisuu
+    - syrjintä
+    - rasism
+    - seksuaalivähemmist
+    - sukupuolivähemmist
+    - sukupuolen moninaisuu
+    - sukupuoli-identiteet
+    - translai
+    - \bhlbt
+    - sateenkaariperhe
+    - \bpride
+    - tasa-arvoinen avioliit
+  kielelliset-oikeudet:
+    - kansalliskiel
+    - ruotsin kiel
+    - kaksikieli
+    - pakkoruotsi
+    - saamen kiel
+    - viittomakiel
+    - kielivähemmist
+    - kielelliset oikeud
+    - kielipolitiik
+
+  # --- ulkosuhteet (UM) ----------------------------------------------------------------------
+  euroopan-unioni:
+    - \beu\b
+    - \beu:n
+    - \beu-
+    - euroopan unioni
+    - euroopan parlament
+    - euroopan komissi
+    - elpymisväline
+    - \beuro\b
+    - eurooppalai
+  ulkopolitiikka-ja-venaja:
+    - ulkopolitii
+    - venäjä
+    - venäläi
+    - ukrain
+    - pakote
+    - kehitysyhteisty
+    - kehitysrahoitu
+
+  # --- puolustus (PLM) -----------------------------------------------------------------------
+  puolustuskyky-ja-liittoutuminen:
+    - \bnato
+    - puolustu
+    - puolustusvoim
+    - maanpuolustu
+    - asevelvollisuu
+    - varusmie
+    - asehankin
+    - hävittäj
+
+  # --- paikallis (kunnat ja alueet) ----------------------------------------------------------
+  kuntatalous:
+    - kunnallisvero
+    - kuntavero
+    - tuloveroprosent
+    - kiinteistövero
+    - kuntien rahoitu
+    - valtionosuu
+  kuntarakenne:
+    - kuntaliito
+    - kuntarakent
+    - kuntien yhdistym
+    - kuntauudistu
+  aluekehitys:
+    - aluepolitii
+    - aluekehity
+    - alueellinen
+    - harvaan asut
+    - maaseutu
+    - maaseudu
+    - kaupungistu
+    - koko suome
+    - koko maan

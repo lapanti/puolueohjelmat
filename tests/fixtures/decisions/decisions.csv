@@ -1,0 +1,6 @@
+decision_id,arena,body,jurisdiction,date,item_title,proposal_text,yes_label,no_label,direction_evidence,topics,source_url,suspect
+parliament:1,parliament,Eduskunta,,2024-05-02,Hallituksen esitys luonnonsuojelulain muuttamisesta,Mietintö / Hylkäysehdotus,Mietintö,Hylkäysehdotus,"Mietintö ""jaa"", hylkäysehdotus ""ei"". Äänestyksen tulos: jaa 3, ei 2.",,https://example.org/minutes/1,0
+parliament:2,parliament,Eduskunta,,2024-05-03,Luonnonsuojelualueiden rahoitus,Pöydällepano,,,,,https://example.org/minutes/2,0
+parliament:3,parliament,Eduskunta,,2024-05-04,Tuloverotuksen muuttaminen,Mietintö / Vastaehdotus,Mietintö,Vastaehdotus,"Mietintö ""jaa"", vastaehdotus ""ei"".",,https://example.org/minutes/3,0
+municipal:esimerkkila:100-5#1,municipal,Kunnanvaltuusto,Esimerkkilä,2025-09-01,Luonnonsuojelualueen perustaminen,Perustetaan Kallion luonnonsuojelualue.,pohjaehdotusta,vastaehdotusta,"ne, jotka kannattavat pohjaehdotusta, äänestävät JAA, ja ne, jotka kannattavat vastaehdotusta, äänestävät EI",,https://example.org/item/100-5,0
+municipal:esimerkkila:101-2#1,municipal,Kunnanhallitus,Esimerkkilä,2025-09-08,Lautakuntien päätökset,Merkitään tiedoksi.,,,,luonnonsuojelu-ja-monimuotoisuus,https://example.org/item/101-2,1

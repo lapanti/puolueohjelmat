@@ -1,0 +1,102 @@
+# Party documents fetched from the parties' own sites (and valtioneuvosto.fi), one entry per
+# document. Two harvesters add the rest without config lines: `ingest --only register` (the
+# yleisohjelma PDF each party filed with puoluerekisteri.fi) and `ingest --only pohtiva` (FSD
+# Pohtiva, the archive of party programmes as HTML). See README "Sources".
+#
+# Fields
+#   party     code from config/parties.yaml; omitted for a government programme
+#   kind      yleisohjelma | tavoiteohjelma | vaaliohjelma | erityisohjelma |
+#             vaihtoehtobudjetti | hallitusohjelma
+#   election  vaaliohjelma only: eduskunta-YYYY | kunta-YYYY | alue-YYYY | kunta-alue-YYYY |
+#             euro-YYYY | presidentti-YYYY
+#   year      year the document was adopted or published
+#   coalition hallitusohjelma only: the governing parties, so `compare` can show the programme
+#             next to each of them
+#   language  fi (default) | sv; a translation of a Finnish document is left out so a party's
+#             text is not counted twice
+#   min_chars an extracted text shorter than this (default 2000) is a landing page, not the
+#             document, and the fetch is recorded as failed
+#
+# Adding the 2027 parliamentary programmes (winter 2026–27) is one entry per party:
+#   - {party: VIHR, kind: vaaliohjelma, election: eduskunta-2027, year: 2027, url: "https://…", title: "…"}
+#
+# Each URL was checked against the document it serves on 2026-11-26.
+sources:
+  # --- Eduskuntavaalit 2023 ------------------------------------------------------------------
+  - {party: SDP,  kind: vaaliohjelma, election: eduskunta-2023, year: 2023, title: "Rohkeutta olla sinun puolellasi – SDP:n eduskuntavaaliohjelma 2023", url: "https://www.sdp.fi/uploads/sites/2/2023/02/rohkeutta-olla-sinun-puolellasi-sdpn-eduskuntavaaliohjelma-2023.pdf"}
+  - {party: KOK,  kind: vaaliohjelma, election: eduskunta-2023, year: 2023, title: "Kokoomuksen eduskuntavaaliohjelma 2023", url: "https://www.kokoomus.fi/wp-content/uploads/2023/02/vaaliohjelma_2023_11.pdf"}
+  - {party: PS,   kind: vaaliohjelma, election: eduskunta-2023, year: 2023, title: "Perussuomalaisten talouspoliittinen ohjelma 2023", url: "https://www.perussuomalaiset.fi/wp-content/uploads/2023/01/TalousOhjelmaIso_final-01_2023.pdf"}
+  - {party: KESK, kind: vaaliohjelma, election: eduskunta-2023, year: 2023, title: "Keskustan eduskuntavaaliohjelma 2023", url: "https://keskusta.fi/wp-content/uploads/2023/01/Keskustan-eduskuntavaaliohjelma-2023.pdf"}
+  - {party: VIHR, kind: vaaliohjelma, election: eduskunta-2023, year: 2023, title: "Vihreiden eduskuntavaaliohjelma 2023", url: "https://www.vihreat.fi/wp-content/uploads/2023/02/Vihrea%CC%88t_eduskuntavaaliohjelma_2023_final.pdf"}
+  - {party: RKP,  kind: vaaliohjelma, election: eduskunta-2023, year: 2023, title: "Yhdessä eteenpäin – RKP:n eduskuntavaaliohjelma 2023", url: "https://sfp.fi/wp-content/uploads/2024/01/RKP-Vaaliohjelma-2023.pdf"}
+  - {party: KD,   kind: vaaliohjelma, election: eduskunta-2023, year: 2023, title: "KD:n eduskuntavaaliohjelma 2023", url: "https://www.kd.fi/tutustu/ohjelmat/eduskuntavaaliohjelma-2023/"}
+
+  # --- Eduskuntavaalit 2027 (arriving winter 2026–27) -----------------------------------------
+  - {party: LIB,  kind: vaaliohjelma, election: eduskunta-2027, year: 2026, title: "Liberaalipuolueen eduskuntavaaliohjelma 2027", url: "https://liberaalipuolue.fi/vaalit-2027/eduskuntavaaliohjelma-2027/"}
+  - {party: SML,  kind: vaaliohjelma, election: eduskunta-2027, year: 2026, title: "Sinimustan Liikkeen eduskuntavaaliohjelma 2027", url: "https://sinimustaliike.fi/wp-content/uploads/2026/06/eduskuntavaaliohjelma-2027.pdf"}
+  - {party: VAPL, kind: vaaliohjelma, election: eduskunta-2027, year: 2026, min_chars: 1500, title: "Vapauden liiton eduskuntavaaliohjelma 2027 (tiivistelmä)", url: "https://vapaudenliitto.fi/eduskuntavaaliehdokkaat_2027/"}
+  - {party: VAPL, kind: vaaliohjelma, election: eduskunta-2027, year: 2026, title: "Vapauden liiton ulko- ja turvallisuuspoliittinen ohjelma 2026", url: "https://vapaudenliitto.fi/ulko-ja-turvallisuuspoliittinen-ohjelma/"}
+
+  # --- Kunta- ja aluevaalit 2025 ---------------------------------------------------------------
+  - {party: SDP,  kind: vaaliohjelma, election: kunta-alue-2025, year: 2025, title: "Kaiken voi tehdä reilummin – SDP:n kunta- ja aluevaaliohjelma 2025", url: "https://www.sdp.fi/uploads/sites/2/2025/02/vaaliohjelma_kaiken-voi-tehda-reilummin_sdp.pdf"}
+  - {party: KOK,  kind: vaaliohjelma, election: kunta-2025, year: 2025, title: "Kokoomuksen kuntavaaliohjelma 2025", url: "https://www.kokoomus.fi/kokoomuksen-kuntavaaliohjelma-2025/"}
+  - {party: VIHR, kind: vaaliohjelma, election: kunta-2025, year: 2025, title: "Vihreiden kuntavaaliohjelma 2025", url: "https://www.vihreat.fi/wp-content/uploads/2025/02/Kuntavaaliohjelma2025.pdf"}
+  - {party: KD,   kind: vaaliohjelma, election: kunta-2025, year: 2025, title: "Kristillisdemokraattien kuntavaaliohjelma 2025", url: "https://www.kd.fi/app/uploads/2025/01/KD_KUNTAVAALIOHJELMA_2025.pdf"}
+
+  # --- Yleis- ja tavoiteohjelmat ---------------------------------------------------------------
+  - {party: KOK,  kind: tavoiteohjelma, year: 2026, title: "Kokoomuksen tavoiteohjelma 2026", url: "https://www.kokoomus.fi/wp-content/uploads/2026/06/Tavoiteohjelma-HYVAKSYTTY.pdf"}
+  # PS: perussuomalaiset.fi/tietoa-meista/puolueohjelma/ is a list of links (checked 2026-11-26);
+  # the puolueohjelma itself comes from Pohtiva.
+  - {party: VIHR, kind: tavoiteohjelma, year: 2022, title: "Vihreiden poliittinen tavoiteohjelma 2023–2027", url: "https://www.vihreat.fi/wp-content/uploads/2022/08/Vihreiden-poliittinen-tavoiteohjelma-2023%E2%80%932027-2.pdf"}
+  - {party: VIHR, kind: yleisohjelma, year: 2026, title: "Hyvä elämä maapallon rajoissa – Vihreiden puolueohjelma 2027–2031", url: "https://www.vihreat.fi/wp-content/uploads/2026/06/Puolueohjelma2026.pdf"}
+  - {party: SDP,  kind: tavoiteohjelma, year: 2026, title: "SDP:n poliittinen ohjelma 2026", url: "https://www.sdp.fi/app/uploads/sites/2/2026/06/poliittinen_ohjelma_2026.pdf"}
+  - {party: VAS,  kind: tavoiteohjelma, year: 2025, title: "Yhdessä vahvempia – Vasemmistoliiton tavoiteohjelma 2025–2028", url: "https://vasemmisto.fi/ohjelmat/tavoiteohjelma/"}
+  - {party: RKP,  kind: yleisohjelma, year: 2025, title: "RKP:n puolueohjelma 2025", url: "https://sfp.fi/wp-content/uploads/2025/08/Partiprogram-2025_v2_fin.pdf"}
+  - {party: LIIK, kind: yleisohjelma, year: 2026, min_chars: 1500, title: "Liike Nytin kuusi perusperiaatetta", url: "https://www.liikenyt.fi/periaatteet"}
+  - {party: LIB,  kind: yleisohjelma, year: 2026, title: "Liberaalipuolueen puolueohjelma", url: "https://www.liberaalipuolue.fi/puolueohjelma/"}
+  - {party: SKP,  kind: yleisohjelma, year: 2026, title: "SKP:n puolueohjelma", url: "https://skp.fi/wp-content/uploads/asiakirjat/SKP-puolueohjelma.pdf"}
+  - {party: AP,   kind: yleisohjelma, year: 2026, title: "Avoimen Puolueen puolueohjelma", url: "https://avoinpuolue.fi/puolueohjelma/"}
+
+  # --- Vaihtoehtobudjetit 2026 ja 2027, PS:n säästölista ---------------------------------------
+  - {party: SDP,  kind: vaihtoehtobudjetti, year: 2025, title: "SDP:n vaihtoehtobudjetti 2026", url: "https://www.sdp.fi/app/uploads/sites/2/2025/11/sdp-vaihtoehtobudjetti-2026-2-web.pdf"}
+  - {party: SDP,  kind: vaihtoehtobudjetti, year: 2026, title: "SDP:n vaihtoehtobudjetti 2027", url: "https://www.sdp.fi/app/uploads/sites/2/2026/11/sdp-vaihtoehtobudjetti-2027.pdf"}
+  - {party: VIHR, kind: vaihtoehtobudjetti, year: 2025, title: "Vihreiden vaihtoehtobudjetti 2026", url: "https://www.vihreat.fi/wp-content/uploads/2025/11/Vihreat_Vaihtoehtobudjetti_2026_Master_WEBFINAL.pdf"}
+  - {party: VIHR, kind: vaihtoehtobudjetti, year: 2026, title: "Vihreiden vaihtoehtobudjetti 2027", url: "https://www.vihreat.fi/wp-content/uploads/2026/11/Vihreat_Vaihtoehtobudjetti_2027_WEB.pdf"}
+  - {party: KESK, kind: vaihtoehtobudjetti, year: 2025, title: "Parempi vaihtoehto – Keskustan vaihtoehtobudjetti 2026", url: "https://keskusta.fi/wp-content/uploads/2025/11/Keskusta-Parempi-vaihtoehto-uusi-suunta-Suomelle-2025.pdf"}
+  - {party: VAS,  kind: vaihtoehtobudjetti, year: 2025, title: "Vasemmistoliiton vaihtoehtobudjetti 2026", url: "https://vasemmisto.fi/ohjelmat/vasemmistoliiton-vaihtoehtobudjetti-2026/"}
+  - {party: VAS,  kind: vaihtoehtobudjetti, year: 2026, title: "Vasemmistoliiton vaihtoehtobudjetti 2027", url: "https://vasemmisto.fi/ohjelmat/vasemmistoliiton-vaihtoehtobudjetti-2027/"}
+  # Not included: PS-runkolehti-4_2025_netti.pdf, listed elsewhere as a PS vaihtoehtobudjetti 2026,
+  # is an issue of the party paper whose budget pages review the opposition's budgets (checked
+  # 2026-11-26). PS, a government party since 2023, published no alternative budget for 2026.
+  - {party: LIIK, kind: vaihtoehtobudjetti, year: 2026, title: "Liike Nytin vaihtoehtobudjetti 2027", url: "https://www.liikenyt.fi/s/Liike-Nyt-Vaihtoehtobudjetti-2027"}
+  - {party: KOK,  kind: vaihtoehtobudjetti, year: 2022, title: "Kestävän tulevaisuuden vaihtoehto – Kokoomuksen vaihtoehtobudjetti", url: "https://www.kokoomus.fi/kestavan-tulevaisuuden-vaihtoehto/"}
+  - {party: KOK,  kind: vaihtoehtobudjetti, year: 2020, title: "Toivon polku – Kokoomuksen vaihtoehtobudjetti 2021", url: "https://www.kokoomus.fi/toivon-polku-kokoomuksen-vaihtoehtobudjetti/"}
+  # The säästölista is PS's own name for a fiscal adjustment programme for 2028–2031, not a budget.
+  - {party: PS,   kind: erityisohjelma, year: 2026, title: "Perussuomalaisten sopeutusohjelma 2028–2031 (Säästölista 2027)", url: "https://www.perussuomalaiset.fi/wp-content/uploads/2026/10/Saastolista2027-FIN.pdf"}
+
+  # --- Erityisohjelmat --------------------------------------------------------------------------
+  - {party: KOK,  kind: erityisohjelma, year: 2026, title: "Kokoomuksen velkajarruohjelma", url: "https://www.kokoomus.fi/velkajarruohjelma/"}
+  - {party: KOK,  kind: erityisohjelma, year: 2026, title: "Kokoomuksen vammaispoliittinen ohjelma 2026", url: "https://www.kokoomus.fi/wp-content/uploads/2026/08/Vammaispoliittinen-ohjelma-2026.pdf"}
+  - {party: KOK,  kind: erityisohjelma, year: 2023, title: "Nyt on aika laittaa talous kuntoon – Kokoomuksen talouspoliittinen ohjelma", url: "https://www.kokoomus.fi/kokoomuksen-talouspoliittinen-ohjelma-nyt-on-aika-laittaa-talous-kuntoon/"}
+  - {party: KOK,  kind: erityisohjelma, year: 2023, title: "Ei hyvinvointia ilman turvallisuutta – Kokoomuksen kokonaisturvallisuusohjelma", url: "https://www.kokoomus.fi/ei-hyvinvointia-ilman-turvallisuutta-kokoomuksen-ohjelma-suomen-kokonaisturvallisuuden-vahvistamiseksi/"}
+  - {party: KOK,  kind: erityisohjelma, year: 2023, title: "Menestystä metsistä – Kokoomuksen eduskuntaryhmän metsälinjaus", url: "https://www.kokoomus.fi/kokoomuksen-eduskuntaryhman-metsalinjaus-menestysta-metsista/"}
+  - {party: KOK,  kind: erityisohjelma, year: 2023, title: "Kokoomuksen päihdepoliittiset linjaukset", url: "https://www.kokoomus.fi/kokoomuksen-paihdepoliittiset-linjaukset/"}
+  - {party: VIHR, kind: erityisohjelma, year: 2026, title: "Vihreiden maahanmuuttopoliittinen ohjelma 2026", url: "https://www.vihreat.fi/wp-content/uploads/2026/09/Maahanmuuttopoliittinen_ohjelma2026.pdf"}
+  - {party: VIHR, kind: erityisohjelma, year: 2026, title: "Vihreiden sosiaaliturvapoliittinen ohjelma 2026", url: "https://www.vihreat.fi/ohjelmat/sosiaaliturvapoliittinen-ohjelma/"}
+  - {party: VAS,  kind: erityisohjelma, year: 2026, title: "Vasemmistoliiton eduskuntaryhmän linjat luontokadon pysäyttämiseksi", url: "https://vasemmisto.fi/ohjelmat/vasemmistoliiton-eduskuntaryhman-linjat-luontokadon-pysayttamiseksi/"}
+  - {party: VAS,  kind: erityisohjelma, year: 2026, title: "Vasemmistoliiton teollisuuspoliittinen ohjelma", url: "https://vasemmisto.fi/ohjelmat/teollisuuspoliittinen-ohjelma/"}
+  - {party: VAS,  kind: erityisohjelma, year: 2026, title: "Oikeus omaan kotiin – Vasemmistoliiton viisi ratkaisua asumiseen", url: "https://vasemmisto.fi/ohjelmat/oikeus-omaan-kotiin-vasemmistoliiton-viisi-ratkaisua-kestavaan-asuntopolitiikkaan/"}
+  - {party: VAS,  kind: erityisohjelma, year: 2026, title: "10+10 keinoa maa- ja metsätalouden reiluun siirtymään", url: "https://vasemmisto.fi/ohjelmat/1010-keinoa-maa-ja-metsatalouden-reiluun-siirtymaan/"}
+  - {party: RKP,  kind: erityisohjelma, year: 2026, title: "RKP:n kotoutumispoliittinen ohjelma", url: "https://sfp.fi/fi/politiikka/paatokset-ja-poliittiset-ohjelmat/rkpn-kotoutumispoliittinen-ohjelma-2026/"}
+  - {party: RKP,  kind: erityisohjelma, year: 2026, title: "RKP:n tasa-arvopoliittinen ohjelma", url: "https://sfp.fi/fi/politiikka/paatokset-ja-poliittiset-ohjelmat/rkpn-tasa-arvopoliittinen-ohjelma/"}
+  - {party: KD,   kind: erityisohjelma, year: 2026, title: "KD:n koulutuspoliittinen ohjelma 2026", url: "https://www.kd.fi/app/uploads/2026/11/Koulutuspoliittinen-ohjelma_10-2026.pdf"}
+  - {party: KD,   kind: erityisohjelma, year: 2026, title: "KD:n ulko- ja turvallisuuspoliittinen ohjelma 2026", url: "https://www.kd.fi/app/uploads/2026/08/Ulko-ja-turvallisuuspoliittinen-ohjelma_2026_.pdf"}
+  - {party: KD,   kind: erityisohjelma, year: 2026, title: "KD:n ympäristö-, energia- ja ilmasto-ohjelma 2026", url: "https://www.kd.fi/app/uploads/2026/08/Ymparisto-energia-ja-ilmasto-ohjelma_2026_.pdf"}
+  - {party: KD,   kind: erityisohjelma, year: 2026, title: "KD:n työllisyyspoliittinen ohjelma 2026", url: "https://www.kd.fi/app/uploads/2026/09/Tyollisyyspoliittinen-ohjelma.pdf"}
+
+  # --- Hallitusohjelmat -------------------------------------------------------------------------
+  # Checked 2026-11-26 against each PDF's own title page: Valtioneuvoston julkaisuja 2019:31 is
+  # the Marin programme; Rinne's is julkaisut.valtioneuvosto.fi handle 11111/11202.
+  - {kind: hallitusohjelma, year: 2019, coalition: [SDP, KESK, VIHR, VAS, RKP], title: "Osallistava ja osaava Suomi – Pääministeri Antti Rinteen hallituksen ohjelma 6.6.2019", url: "https://julkaisut.valtioneuvosto.fi/server/api/core/bitstreams/5bbf2c2b-3d10-4225-a8cf-95543f7d8c22/content"}
+  - {kind: hallitusohjelma, year: 2019, coalition: [SDP, KESK, VIHR, VAS, RKP], title: "Osallistava ja osaava Suomi – Pääministeri Sanna Marinin hallituksen ohjelma 10.12.2019", url: "https://julkaisut.valtioneuvosto.fi/bitstream/handle/10024/161931/VN_2019_31.pdf?sequence=1&isAllowed=y"}
+  - {kind: hallitusohjelma, year: 2023, coalition: [KOK, PS, RKP, KD], title: "Vahva ja välittävä Suomi – Pääministeri Petteri Orpon hallituksen ohjelma 20.6.2023", url: "https://julkaisut.valtioneuvosto.fi/bitstream/handle/10024/165042/Paaministeri-Petteri-Orpon-hallituksen-ohjelma-20062023.pdf?sequence=1&isAllowed=y"}

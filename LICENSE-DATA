@@ -1,0 +1,21 @@
+Data licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+The following are licensed under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/, legal code:
+https://creativecommons.org/licenses/by/4.0/legalcode):
+
+  - derived data produced by this project's code: the section index, topic tags, coverage
+    figures, duplicate links and `compare` output;
+  - the data files committed to this repository: config/*.yaml and tests/fixtures/.
+
+Attribution: name this project ("puolueohjelmat", https://github.com/lapanti/puolueohjelmat)
+and the source of every document the data was derived from, as set out in DATA.md.
+
+Not covered by this licence:
+
+  - the source code and the topic taxonomy (taxonomy/), which are licensed under the GNU
+    Affero General Public License v3.0 or later (LICENSE);
+  - the source documents (party programmes, election programmes, alternative budgets,
+    government programmes), which remain under their publishers' terms and are not part of
+    this repository;
+  - any decisions input a user supplies, which carries the licence of its own sources.

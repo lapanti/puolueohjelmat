@@ -1,0 +1,30 @@
+# One row per party. `code` is this project's key (uppercase, Pohtiva-style where Pohtiva has
+# one) and the party code the decisions input uses in `group_votes.party`. The other columns are
+# the codes each programme source uses for the same party:
+#
+#   pohtiva      FSD Pohtiva party code (www.fsd.tuni.fi/pohtiva/ohjelmalistat/<code>)
+#   register_id  puoluerekisteri.fi party id (publicapi/party/<id>); every party registered on
+#                2026-11-26 has one
+#
+# A source code missing here is unmapped and its rows are reported as such, never guessed.
+parties:
+  - {code: SDP,  name: Suomen Sosialidemokraattinen Puolue, pohtiva: SDP,  register_id: 1}
+  - {code: KESK, name: Suomen Keskusta,                     pohtiva: KESK, register_id: 2}
+  - {code: KOK,  name: Kansallinen Kokoomus,                pohtiva: KOK,  register_id: 3}
+  - {code: RKP,  name: Suomen ruotsalainen kansanpuolue,    pohtiva: SFP,  register_id: 4}
+  - {code: KD,   name: Suomen Kristillisdemokraatit,        pohtiva: KD,   register_id: 5}
+  - {code: VIHR, name: Vihreä liitto,                       pohtiva: VIHR, register_id: 6}
+  - {code: VAS,  name: Vasemmistoliitto,                    pohtiva: VAS,  register_id: 7}
+  - {code: PS,   name: Perussuomalaiset,                    pohtiva: PS,   register_id: 8}
+  - {code: LIIK, name: Liike Nyt,                           pohtiva: LIIK, register_id: 17}
+  - {code: AP,   name: Avoin Puolue,                        pohtiva: AP,   register_id: 20}
+  - {code: KRI,  name: Kristallipuolue,                     pohtiva: KRI,  register_id: 23}
+  - {code: SKP,  name: Suomen Kommunistinen Puolue,         pohtiva: SKP,  register_id: 29}
+  - {code: VKK,  name: Valta kuuluu kansalle,               pohtiva: VKK,  register_id: 32}
+  - {code: VAPL, name: Vapauden liitto,                     pohtiva: VAPL, register_id: 38}
+  - {code: TP,   name: Totuuspuolue,                        pohtiva: TP,   register_id: 39}
+  - {code: LIB,  name: Liberaalipuolue – Vapaus valita,     pohtiva: LPVV, register_id: 50}
+  - {code: EOP,  name: Eläinoikeuspuolue,                   pohtiva: EOP,  register_id: 54}
+  - {code: HAMP, name: Hamppupuolue,                        pohtiva: HAMP, register_id: 60}
+  - {code: SML,  name: Sinimusta Liike,                     pohtiva: SML,  register_id: 61}
+  - {code: SGP,  name: Suomen Graniittipuolue,              register_id: 82}
